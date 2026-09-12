@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="100%" height="100%">
+  <g stroke="#1a202c" stroke-width="1" stroke-linejoin="round">
+    <!-- Top Left -->
+    <polygon points="60,10 30,70 60,90" fill="#4a5568" />
+    
+    <!-- Bottom Left -->
+    <polygon points="30,70 20,110 60,140" fill="#2d3748" />
+    <polygon points="20,110 60,90 60,140" fill="#1a202c" />
+    
+    <!-- Top Right (Copper Accent) -->
+    <polygon points="60,10 90,70 60,50" fill="#4a5568" />
+    <polygon points="90,70 60,90 60,50" fill="#c07c5d" />
+    
+    <!-- Bottom Right -->
+    <polygon points="90,70 100,110 60,140" fill="#4a5568" />
+    <polygon points="60,90 100,110 60,140" fill="#2d3748" />
+  </g>
+</svg>

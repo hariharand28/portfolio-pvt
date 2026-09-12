@@ -1,0 +1,529 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS — HARIHARAN D PORTFOLIO
+   Obsidian + Graphite + Silver + Bronze
+   ============================================================ */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', 'SF Mono', monospace;
+
+  /* Colors — Dark (default) */
+  --bg: #050505;
+  --bg-secondary: #0A0A0A;
+  --surface: #0E0E0E;
+  --surface-elevated: #131313;
+  --surface-high: #1A1A1A;
+
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --border-bronze: rgba(184, 151, 90, 0.25);
+
+  --text-primary: #F2F2F0;
+  --text-secondary: #9A9DA3;
+  --text-tertiary: #5A5D63;
+  --text-inverse: #0A0A0A;
+
+  --silver: #D7D9DC;
+  --silver-bright: #F2F2F0;
+  --silver-dim: #9A9DA3;
+  --silver-muted: #6B6E74;
+
+  --bronze: #B8975A;
+  --bronze-light: #D4AF6E;
+  --bronze-dark: #8B6F3A;
+  --bronze-glow: rgba(184, 151, 90, 0.12);
+  --bronze-subtle: rgba(184, 151, 90, 0.06);
+
+  /* Spider-Man Inspired Red Accents */
+  --red-accent: #E10600;
+  --red-glow: rgba(225, 6, 0, 0.14);
+  --red-subtle: rgba(225, 6, 0, 0.06);
+  --border-red: rgba(225, 6, 0, 0.35);
+
+  --graphite: #1C1C1E;
+  --graphite-light: #2C2C2E;
+  --graphite-dark: #111113;
+
+  /* Motion */
+  --ease-fast: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-cinematic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.6, 1);
+
+  --duration-fast: 150ms;
+  --duration-normal: 350ms;
+  --duration-cinematic: 800ms;
+  --duration-intro: 2400ms;
+
+  /* Spacing */
+  --section-padding: clamp(5rem, 10vw, 9rem);
+  --container-max: 1280px;
+  --container-padding: clamp(1.25rem, 5vw, 4rem);
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Z-index */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-overlay: 20;
+  --z-modal: 30;
+  --z-nav: 40;
+  --z-intro: 100;
+  --z-cursor: 200;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-bronze: 0 0 30px rgba(184, 151, 90, 0.15);
+  --shadow-silver: 0 0 20px rgba(215, 217, 220, 0.08);
+}
+
+/* Light mode overrides */
+.light {
+  --bg: #F5F3EF;
+  --bg-secondary: #EDE9E3;
+  --surface: #E8E4DC;
+  --surface-elevated: #FFFFFF;
+  --surface-high: #FAF9F7;
+
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --border-bronze: rgba(139, 111, 58, 0.25);
+
+  --text-primary: #111113;
+  --text-secondary: #4A4D53;
+  --text-tertiary: #8A8D93;
+  --text-inverse: #F2F2F0;
+
+  --silver: #3A3D43;
+  --silver-bright: #111113;
+  --silver-dim: #6A6D73;
+  --silver-muted: #9A9DA3;
+
+  --bronze: #8B6F3A;
+  --bronze-light: #B8975A;
+  --bronze-dark: #5C4520;
+  --bronze-glow: rgba(139, 111, 58, 0.1);
+  --bronze-subtle: rgba(139, 111, 58, 0.05);
+
+  --graphite: #D0CCC4;
+  --graphite-light: #E0DDD8;
+  --graphite-dark: #C0BDB5;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --shadow-bronze: 0 0 30px rgba(139, 111, 58, 0.12);
+  --shadow-silver: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.5s var(--ease-cinematic), color 0.5s var(--ease-cinematic);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--silver-muted);
+}
+
+/* Selection */
+::selection {
+  background: var(--bronze-glow);
+  color: var(--bronze-light);
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   TYPOGRAPHY SYSTEM
+   ============================================================ */
+
+.text-display {
+  font-size: clamp(3.5rem, 9vw, 10rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.text-hero-name {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+@media (min-width: 768px) {
+  .text-hero-name {
+    font-size: clamp(3.5rem, 6.5vw, 5.25rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-hero-name {
+    font-size: clamp(4.5rem, 5.5vw, 6.25rem);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1440px) {
+  .text-hero-name {
+    font-size: clamp(5.25rem, 5.8vw, 6.5rem);
+    white-space: nowrap;
+  }
+}
+
+.text-heading-xl {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.text-heading-lg {
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-heading-md {
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.text-body-lg {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.text-body {
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.text-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.section-padding {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+/* ============================================================
+   ANIMATION UTILITIES
+   ============================================================ */
+
+.will-animate {
+  will-change: transform, opacity;
+}
+
+.gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Grain texture overlay */
+.grain::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+  animation: grain-shift 8s steps(2) infinite;
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-1%, -1%); }
+  20% { transform: translate(1%, 1%); }
+  30% { transform: translate(-1%, 1%); }
+  40% { transform: translate(1%, -1%); }
+  50% { transform: translate(-1%, 0); }
+  60% { transform: translate(1%, 0); }
+  70% { transform: translate(0, 1%); }
+  80% { transform: translate(0, -1%); }
+  90% { transform: translate(0, 0); }
+}
+
+/* Bronze shimmer gradient */
+.bronze-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bronze-dark) 0%,
+    var(--bronze-light) 40%,
+    var(--bronze) 60%,
+    var(--bronze-dark) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Silver gradient text */
+.silver-text {
+  background: linear-gradient(135deg, var(--silver-dim) 0%, var(--silver-bright) 50%, var(--silver-dim) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Line separator */
+.line-separator {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+/* ============================================================
+   INTRO OVERLAY
+   ============================================================ */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background: #030303;
+  z-index: var(--z-intro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-enabled * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+
+.marquee-container {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::before {
+    animation: none;
+  }
+  .bronze-shimmer {
+    animation: none;
+  }
+  .marquee-container .animate-marquee,
+  .marquee-container .animate-marquee-reverse {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   SECTION HEADING STYLE
+   ============================================================ */
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 1rem;
+}
+
+/* ============================================================
+   SPOTLIGHT CARD
+   ============================================================ */
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s var(--ease-fast);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(184, 151, 90, 0.06),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-fast);
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: var(--border-bronze);
+}
+
+/* ============================================================
+   THEME TRANSITION
+   ============================================================ */
+
+.theme-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MARQUEE KEYFRAMES & UTILITIES
+   ============================================================ */
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-forward {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track-backward {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-reverse 35s linear infinite;
+}
+
+.marquee-container:hover .marquee-track-forward,
+.marquee-container:hover .marquee-track-backward {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   HERO TYPOGRAPHY
+   ============================================================ */
+
+.text-hero-name {
+  font-size: clamp(2.8rem, 5.8vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}

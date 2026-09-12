@@ -1,0 +1,35 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="silver-main" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#9A9DA3" />
+      <stop offset="35%" stopColor="#D7D9DC" />
+      <stop offset="65%" stopColor="#F2F2F0" />
+      <stop offset="100%" stopColor="#6B6E74" />
+    </linearGradient>
+    <linearGradient id="bronze-accent" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#8B6F3A" />
+      <stop offset="50%" stopColor="#D4AF6E" />
+      <stop offset="100%" stopColor="#B8975A" />
+    </linearGradient>
+    <linearGradient id="graphite-fill" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#0E0E0E" />
+      <stop offset="100%" stopColor="#1C1C1E" />
+    </linearGradient>
+  </defs>
+  <polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="url(#graphite-fill)" stroke="url(#silver-main)" stroke-width="1.5" />
+  <polygon points="50,4 70,20 50,26 30,20" fill="url(#silver-main)" opacity="0.9" />
+  <polygon points="50,4 92,28 70,20" fill="#D7D9DC" opacity="0.5" />
+  <polygon points="50,4 8,28 30,20" fill="#9A9DA3" opacity="0.4" />
+  <polygon points="50,96 70,80 50,74 30,80" fill="url(#silver-main)" opacity="0.7" />
+  <polygon points="50,96 92,72 70,80" fill="#6B6E74" opacity="0.5" />
+  <polygon points="50,96 8,72 30,80" fill="#9A9DA3" opacity="0.4" />
+  <polygon points="8,28 30,20 30,50 8,50" fill="#4A4D53" opacity="0.7" />
+  <polygon points="8,50 30,50 30,80 8,72" fill="#2C2C2E" opacity="0.8" />
+  <polygon points="92,28 70,20 70,50 92,50" fill="#D7D9DC" opacity="0.4" />
+  <polygon points="92,50 70,50 70,80 92,72" fill="#9A9DA3" opacity="0.35" />
+  <rect x="24" y="32" width="10" height="36" rx="1" fill="url(#graphite-fill)" opacity="0.95" />
+  <rect x="66" y="32" width="10" height="36" rx="1" fill="url(#graphite-fill)" opacity="0.95" />
+  <rect x="24" y="46" width="52" height="8" rx="1" fill="url(#bronze-accent)" opacity="0.9" />
+  <circle cx="50" cy="4" r="2" fill="url(#bronze-accent)" />
+  <circle cx="50" cy="96" r="2" fill="url(#bronze-accent)" opacity="0.8" />
+</svg>
