@@ -171,7 +171,7 @@ const TOOLS: Skill[] = [
   {
     name: 'HackerRank',
     logo: '/tech/hackerrank.png',
-    href: 'https://www.hackerrank.com/profile/hariharand_cse21',
+    href: 'https://www.hackerrank.com/profile/hariharan2888',
   },
 ];
 

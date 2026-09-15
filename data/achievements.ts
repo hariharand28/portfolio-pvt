@@ -13,8 +13,8 @@ export interface Achievement {
 export const achievements: Achievement[] = [
   {
     id: 'codefest',
-    rank: 'TOP',
-    rankLabel: 'Finalist',
+    rank: 'Finalist',
+    rankLabel: '',
     title: 'Summer of Codefest 2.0 \'26',
     organizer: 'GSOC Club, VIT Bhopal',
     period: '2026',
