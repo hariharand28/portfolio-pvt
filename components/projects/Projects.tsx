@@ -53,6 +53,7 @@ function createFallbackProject(key: string): Project {
       id: 'sentinelweb',
       number: '03',
       title: 'SentinelWeb',
+      featured: false,
       category: 'SECURITY',
       subtitle: 'Cybersecurity Platform',
       description:
@@ -68,6 +69,7 @@ function createFallbackProject(key: string): Project {
       number: '04',
       title: 'ChronoMind AI',
       category: 'AI',
+      featured: false,
       subtitle: 'Intelligent Study Planning Agent',
       description:
         'An intelligent study-planning system that generates adaptive plans, monitors progress, explains changes, and requires user approval before applying schedule updates.',
